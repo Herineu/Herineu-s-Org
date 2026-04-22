@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  
+  --color-brand-indigo: #6366f1;
+  --color-brand-dark: #0f172a;
+  --color-brand-slate: #1e293b;
+  --color-brand-gray: #94a3b8;
+  --color-brand-bg: #f1f5f9;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none; /* Prevent pull-to-refresh pull */
+  }
+  
+  body {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    @apply bg-brand-bg text-brand-slate antialiased;
+  }
+
+  /* Re-enable select for inputs and specific areas */
+  input, textarea, [contenteditable="true"], .selectable {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+@layer components {
+  .stat-card {
+    @apply bg-white rounded-lg p-5 shadow-[0_1px_3px_rgba(0,0,0,0.1)] border-l-4 border-brand-indigo;
+  }
+  
+  .alert-card {
+    @apply border-l-red-500;
+  }
+  
+  .success-card {
+    @apply border-l-emerald-500;
+  }
+  
+  .table-container {
+    @apply bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] overflow-hidden;
+  }
+  
+  .pill-in {
+    @apply bg-emerald-100 text-emerald-800 px-2 py-1 rounded-full text-[11px] font-bold uppercase tracking-tight;
+  }
+  
+  .pill-out {
+    @apply bg-red-100 text-red-800 px-2 py-1 rounded-full text-[11px] font-bold uppercase tracking-tight;
+  }
+}

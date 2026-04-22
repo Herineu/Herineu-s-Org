@@ -1,0 +1,195 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "App users with role-based access",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "gerente", "conferente"] },
+        "name": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Vendor information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "contact": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "contact", "email"]
+    },
+    "Warehouse": {
+      "title": "Warehouse",
+      "description": "Inventory location",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "type": { "type": "string", "enum": ["armazem", "loja", "deposito"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "location", "type"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Stock items",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "category": { "type": "string" },
+        "quantity": { "type": "number" },
+        "price": { "type": "number" },
+        "costPrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "minStock": { "type": "number" },
+        "maxStock": { "type": "number" },
+        "supplierId": { "type": "string" },
+        "warehouseId": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "sku", "quantity", "minStock", "maxStock"]
+    },
+    "Movement": {
+      "title": "Stock Movement",
+      "description": "Entry or exit log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "type": { "type": "string", "enum": ["IN", "OUT"] },
+        "reason": { "type": "string", "enum": ["venda", "perda", "ajuste", "estoque_inicial"] },
+        "quantity": { "type": "number" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "note": { "type": "string" }
+      },
+      "required": ["productId", "type", "quantity", "userId", "timestamp"]
+    },
+    "StockCheck": {
+      "title": "Stock Check",
+      "description": "Legacy physical stock count record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "systemQuantity": { "type": "number" },
+        "physicalQuantity": { "type": "number" },
+        "isCorrect": { "type": "boolean" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "physicalQuantity", "userId"]
+    },
+    "InventorySession": {
+      "title": "Inventory Session",
+      "description": "A named inventory cycle (e.g., Annual 2024)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "status"]
+    },
+    "InventoryProgress": {
+      "title": "Inventory Progress",
+      "description": "Tracks attempts and status of a product count",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "CORRECT", "DIVERGED"] },
+        "attemptsCount": { "type": "number" },
+        "attemptsHistory": { 
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "qty": { "type": "number" },
+              "userId": { "type": "string" },
+              "userName": { "type": "string" },
+              "timestamp": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "systemQtySnapshot": { "type": "number" },
+        "lastUpdatedBy": { "type": "string" }
+      },
+      "required": ["productId", "sessionId", "status"]
+    },
+    "Divergence": {
+      "title": "Divergence",
+      "description": "Critical stock mismatched records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "progressId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "expectedQty": { "type": "number" },
+        "finalReportedQty": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "RESOLVED"] },
+        "resolution": { "type": "string" },
+        "resolvedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles with roles: admin, gerente, conferente"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Global product catalog"
+    },
+    "/movements/{movementId}": {
+      "schema": "Movement",
+      "description": "Audit log of all stock changes"
+    },
+    "/suppliers/{supplierId}": {
+      "schema": "Supplier",
+      "description": "Vendors and partners"
+    },
+    "/warehouses/{warehouseId}": {
+      "schema": "Warehouse",
+      "description": "Physical stock locations"
+    },
+    "/inventory_sessions/{sessionId}": {
+      "schema": "InventorySession",
+      "description": "Active and archived inventory cycles"
+    },
+    "/inventory_progress/{progressId}": {
+      "schema": "InventoryProgress",
+      "description": "Session-specific product tracking"
+    },
+    "/divergencies/{divergenceId}": {
+      "schema": "Divergence",
+      "description": "Final stock mismatches for manager review"
+    }
+  }
+}

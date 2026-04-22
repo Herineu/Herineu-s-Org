@@ -1,0 +1,6 @@
+{
+  "name": "StockPro",
+  "description": "Sistema de gestão de stock profissional e PWA para conferência de inventário em tempo real.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
